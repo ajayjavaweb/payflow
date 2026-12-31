@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PayFlow | Payment Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <h2 class="logo">Pay<span>Flow.</span></h2>
+
+    <p class="menu-title">MENU</p>
+    <a class="nav active" href="#dashboard">▦ Dashboard</a>
+    <a class="nav" href="#transactions">↔ Transactions</a>
+
+    <div class="sidebar-bottom">
+      <p>DEMO ACCOUNT</p>
+      <h3>Personal Wallet</h3>
+      <small>Demo mode only</small>
+    </div>
+  </aside>
+
+  <main class="main" id="dashboard">
+
+    <header class="topbar">
+      <div>
+        <p class="muted">Welcome back</p>
+        <h2>My Dashboard</h2>
+      </div>
+      <button id="themeBtn" class="theme-btn">☾ Dark Mode</button>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <p>YOUR DIGITAL WALLET</p>
+        <h1>Manage your money<br>the smarter way.</h1>
+        <small>Simple. Secure. Convenient.</small>
+      </div>
+      <div class="welcome-icon">₹</div>
+    </section>
+
+    <section class="summary">
+
+      <div class="card balance-card">
+        <p>Total Wallet Balance</p>
+        <h1 id="balance">₹10,000</h1>
+        <button id="addMoney">+ Add Demo Money</button>
+      </div>
+
+      <div class="card">
+        <p>Total Income</p>
+        <h2 id="income">₹0</h2>
+        <span class="positive">Money received</span>
+      </div>
+
+      <div class="card">
+        <p>Total Expenses</p>
+        <h2 id="expense">₹0</h2>
+        <span class="negative">Money spent</span>
+      </div>
+
+    </section>
+
+    <section class="actions">
+      <h2>Quick Actions</h2>
+
+      <div class="action-grid">
+        <button data-action="send">↗<span>Send Money</span></button>
+        <button data-action="receive">↙<span>Receive Money</span></button>
+        <button data-action="recharge">▣<span>Recharge</span></button>
+        <button data-action="bill">▤<span>Pay Bills</span></button>
+      </div>
+    </section>
+
+    <section class="transactions" id="transactions">
+
+      <div class="section-heading">
+        <div>
+          <h2>Recent Transactions</h2>
+          <p class="muted">Your latest payment activity</p>
+        </div>
+        <button id="resetBtn" class="outline-btn">Reset Demo</button>
+      </div>
+
+      <div class="filters">
+        <input id="searchInput" type="search"
+          placeholder="Search transactions...">
+
+        <select id="categoryFilter">
+          <option value="all">All Categories</option>
+          <option value="Transfer">Transfer</option>
+          <option value="Recharge">Recharge</option>
+          <option value="Bills">Bills</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Income">Income</option>
+        </select>
+      </div>
+
+      <div id="transactionList" class="transaction-list"></div>
+
+      <p id="emptyMessage" class="empty" hidden>
+        No transactions found.
+      </p>
+
+    </section>
+
+    <footer>
+      PayFlow is a demo project. No real payments are processed.
+    </footer>
+
+  </main>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal" id="paymentModal">
+  <div class="modal-box">
+
+    <button class="close" id="closeModal">×</button>
+
+    <h2 id="modalTitle">Send Money</h2>
+    <p class="muted">Enter details for your demo transaction.</p>
+
+    <form id="paymentForm">
+
+      <label>Recipient / Service</label>
+      <input id="recipient" type="text"
+        placeholder="Enter name or service" required>
+
+      <label>Amount (₹)</label>
+      <input id="amount" type="number"
+        min="1" max="1000000" placeholder="Enter amount" required>
+
+      <label>Note (Optional)</label>
+      <input id="note" type="text" placeholder="Add a note">
+
+      <button type="submit" class="primary-btn">
+        Confirm Transaction
+      </button>
+
+    </form>
+  </div>
+</div>
+
+<!-- Transaction Details Modal -->
+<div class="modal" id="detailsModal">
+  <div class="modal-box">
+    <button class="close" id="closeDetails">×</button>
+    <h2>Transaction Details</h2>
+    <div id="detailsContent"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
